@@ -1,10 +1,67 @@
 .pokedex-wrapper {
-    display: flex;
-    flex-direction: column;
-    width: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;   /* Center content horizontally */
+  width: 100%;           /* Full width for responsiveness */
+  max-width: 1200px;     /* Limit width for large screens */
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box; 
 }
 
 #pokedex-heading {
-    margin: 0 auto;
-    letter-spacing: 5px;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2rem;
+  letter-spacing: 5px;
+  color: #333; 
+  font-weight: bold;
 }
+
+/* PokemonList grid adjustments */
+/* PokemonList grid fixed 5 per row */
+.pokemon-List-wrapper .pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* Fixed 5 cards per row */
+  gap: 25px;             /* Space between cards */
+  width: 100%;
+  justify-items: center;  /* Center each card in its column */
+}
+
+
+/* Card styling */
+.pokemon-card {
+  background: #f4f4f4;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.pokemon-card:hover {
+  transform: translateY(-5px);
+  background-color: #cceeff;
+}
+
+/* Image styling */
+.pokemon-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+/* Pokemon name and types */
+.pokemon-card h3 {
+  margin: 5px 0;
+  font-size: 1rem;
+  text-transform: capitalize;
+  color: #222;
+}
+
+.pokemon-card p {
+  font-size: 0.85rem;
+  color: #555;
+}
+

@@ -1,7 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import './PokemonList.css';
-
+import { Link } from "react-router-dom";
 function PokemonList() {
   const [pokemonList, setPokemonList] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -48,12 +48,15 @@ function PokemonList() {
       ) : (
         <>
           <div className="pokemon-grid">
-            {pokemonList.map((pokemon, index) => (
-              <div key={index} className="pokemon-card">
-                <img src={pokemon.image} alt={pokemon.name} />
-                <h3>{pokemon.name}</h3>
-                <p>{pokemon.types.join(", ")}</p>
-              </div>
+{pokemonList.map((pokemon, index) => (
+  <Link key={index} to={`/pokemon/${index + 1}`} style={{ textDecoration: "none", color: "black" }}>
+    <div className="pokemon-card">
+      <img src={pokemon.image} alt={pokemon.name} />
+      <h3>{pokemon.name}</h3>
+      <p>{pokemon.types.join(", ")}</p>
+    </div>
+  </Link>
+
             ))}
           </div>
 
